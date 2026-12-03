@@ -1,0 +1,12 @@
+<section id="harness" class="dark">
+<p class="eyebrow">04 · TOOLING · WHERE WE’RE HEADING</p>
+<h2>Three layers, hard boundaries</h2>
+<div style="display:flex; flex-direction:column; gap:16px">
+<div class="card rise" style="--i:0; flex-direction:row; gap:48px; align-items:center; padding:32px 40px"><div style="width:420px"><p class="num" style="margin:0 0 8px 0">SUITES</p><h3>Per-feature pytest packages</h3></div><p style="flex:1">Declare what they need, then assert. Nothing else. One per feature: 802.1X, RPC, and the next one.</p></div>
+<div class="card rise" style="--i:1; flex-direction:row; gap:48px; align-items:center; padding:32px 40px; background:#0D4A42"><div style="width:420px"><p class="num" style="margin:0 0 8px 0">HARNESS</p><h3>Shared Python library</h3></div><p style="flex:1; color:#CFE3DE">DUT lifecycle, topology setup, log and pcap capture, result reporting. This is where reuse lives.</p></div>
+<div class="card rise" style="--i:2; flex-direction:row; gap:48px; align-items:center; padding:32px 40px"><div style="width:420px"><p class="num" style="margin:0 0 8px 0">IMAGES</p><h3>DUT and peer images</h3></div><p style="flex:1">Built from the Linux artifact, plus a catalog of peers like hostapd and FreeRADIUS. Versioned, built in CI, never rebuilt by a test.</p></div>
+</div>
+<p class="rise" style="--i:3; margin-top:48px; font-size:28px; color:#F3F1EB; width:1500px">Build the second feature on the harness while refactoring the first into it. One consumer shapes the abstraction around itself; two find the real seams.</p>
+<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<aside>The goal is that no feature gets its own bespoke test setup. Suites only declare and assert. The harness library owns everything reusable. Images are built once in CI. Today our 802.1X suites run on a purpose-built YAML runner rather than a shared harness; part two shows it in detail. This slide is the direction: build the next feature on a shared harness while moving the existing suites into it.</aside>
+</section>

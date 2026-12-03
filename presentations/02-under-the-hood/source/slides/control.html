@@ -1,0 +1,20 @@
+<section id="control" class="dark">
+<p class="eyebrow">03 · DRIVING THE PANEL</p>
+<h2>The control path</h2>
+<div class="row rise" style="--i:0; gap:12px; align-items:stretch">
+<div class="box accent" style="flex:1"><h3>runner.py</h3><p>Reads the YAML, spawns the client, decides pass or fail</p></div>
+<div style="width:150px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:10px"><p class="lbl" style="text-align:center">stdin<br>stdout</p><x-connector style="width:120px; height:0px; color:#5CCFBC; border-width:3px" head="both"></x-connector></div>
+<div class="box" style="flex:1"><h3>console_app.py</h3><p>Keypress menus; logs every FBP exchange in a fixed format</p></div>
+<div style="width:150px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:10px"><p class="lbl" style="text-align:center">FBP over<br>WebSocket</p><x-connector style="width:120px; height:0px; color:#5CCFBC; border-width:3px" head="both"></x-connector></div>
+<div class="box" style="flex:1"><h3>Panel web server</h3><p>Serves FBP at /fbp/raw as JSON frames</p></div>
+<div style="width:150px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:10px"><p class="lbl" style="text-align:center">firmware<br>calls</p><x-connector style="width:120px; height:0px; color:#5CCFBC; border-width:3px" head="both"></x-connector></div>
+<div class="box" style="flex:1"><h3>eap_manager</h3><p>Apply, delete, reauth, getEapStatus</p></div>
+</div>
+<p class="lbl rise" style="--i:1; margin-top:56px; margin-bottom:16px">THE KEYS THE RUNNER PRESSES</p>
+<div class="pills rise" style="--i:1">
+<p class="pill">c connect</p><p class="pill">i log in</p><p class="pill">t set clock</p><p class="pill">x 802.1X menu</p><p class="pill">f file transfer</p><p class="pill">0–4 resource mask</p><p class="pill">a apply</p><p class="pill">+ / - feature switch</p><p class="pill">s status</p>
+</div>
+<p class="rise" style="--i:2; margin-top:48px; font-size:28px; color:#F3F1EB; width:1500px">Nothing bypasses the shipping client. The tests take exactly the path a person does.</p>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>This is the part people find surprising. The runner doesn’t speak the protocol itself. It launches console_app.py, the same interactive client a person would use, presses keys on its stdin and regex-matches its log lines on stdout. The client speaks FBP over a WebSocket to the panel’s web server, which calls into the credential manager. So the test path and the human path are identical. The pills are the actual keys: connect, log in, set the clock, open the 802.1X menu, upload files, set the resource mask, apply, flip the feature switch, read status.</aside>
+</section>

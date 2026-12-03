@@ -1,0 +1,11 @@
+<section id="nobridge">
+<p class="eyebrow">02 · DESIGN DECISION</p>
+<h2>No bridge, by design</h2>
+<div class="g2">
+<div class="card rise" style="--i:0; background:#0E1822; border-top:6px solid #E3A23B"><p class="num" style="color:#E3A23B">WITH A LINUX BRIDGE</p><h3 style="color:#F3F1EB">The frames never arrive</h3><p style="font-size:28px; color:#B4C2CC">EAPOL-Start goes to <span style="color:#E3A23B">01:80:C2:00:00:03</span>. A bridge swallows that reserved range instead of forwarding it. Lifting that needs <span style="color:#E3A23B">group_fwd_mask</span>, and /sys is read-only in a container.</p><p class="mono" style="margin-top:24px; color:#8C9AA5">symptom: AUTHENTICATING → AUTH_TIMEOUT</p></div>
+<div class="card rise" style="--i:1; background:#DCEDE8; border-top:6px solid #156B5F"><p class="num">WITH ONE VETH PAIR</p><h3>Nothing in the way</h3><p style="font-size:28px">The panel is on sim0. Everything else binds sim0host, in the same namespace. No bridge, no reserved-range filtering, nothing to configure.</p><p class="mono" style="margin-top:24px; color:#156B5F">plus: ethtool -K &lt;if&gt; tx off, both ends</p></div>
+</div>
+<p class="rise" style="--i:2; margin-top:48px; font-size:28px; width:1500px">This cost the most time of anything in the project, because it looks exactly like a broken supplicant.</p>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>The single most expensive lesson. 802.1X frames go to a reserved group MAC address, and a Linux bridge, which is what Docker networks are, filters that range by default. Forwarding it needs group_fwd_mask bit 3 written under /sys, which is read-only inside a container. The symptom was the panel sitting in AUTHENTICATING and then reporting AUTH_TIMEOUT, while hostapd kept sending identity requests that never arrived. A bridge bought us nothing anyway, since every service shares one namespace. The second fix on this slide, TX checksum offload, is separate: without it you can ping the panel but TCP fails.</aside>
+</section>

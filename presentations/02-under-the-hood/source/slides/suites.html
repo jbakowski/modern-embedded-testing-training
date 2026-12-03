@@ -1,0 +1,13 @@
+<section id="suites">
+<p class="eyebrow">04 · YAML SUITES</p>
+<h2>Two suites, one schema</h2>
+<div class="g2">
+<div class="card rise" style="--i:0"><p class="num">testsuite.yaml · python-fbp-api</p><div class="row" style="align-items:baseline; gap:20px"><p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:64px; font-weight:600; color:#0E1822">36</p><h3>Credential lifecycle</h3></div><p style="margin:8px 0 24px 0">What the panel accepts, validates, promotes and deletes. Needs only a panel. One scenario parked.</p>
+<div class="pills"><p class="pill">provisioning</p><p class="pill">advisory issues</p><p class="pill">rejections</p><p class="pill">partial updates</p><p class="pill">deleting</p><p class="pill">malformed requests</p><p class="pill">reauth</p></div></div>
+<div class="card rise" style="--i:1; background:#0E1822"><p class="num" style="color:#5CCFBC">scenarios.yaml · eap-testenv</p><div class="row" style="align-items:baseline; gap:20px"><p style="font-family:'Space Grotesk', Arial, sans-serif; font-size:64px; font-weight:600; color:#F3F1EB">5</p><h3 style="color:#F3F1EB">Authentication</h3></div><p style="margin:8px 0 24px 0; color:#B4C2CC">What only a live authenticator shows: EAPOL, the TLS handshake against RADIUS, failures, an outage. One parked.</p>
+<div class="pills"><p class="pill" style="background:#16302F; color:#5CCFBC">100 provision</p><p class="pill" style="background:#16302F; color:#5CCFBC">101 authenticate</p><p class="pill" style="background:#16302F; color:#5CCFBC">110 name mismatch</p><p class="pill" style="background:#16302F; color:#5CCFBC">120 server down</p></div></div>
+</div>
+<p class="rise" style="--i:2; margin-top:32px; font-size:28px; width:1500px">Underneath both: <b>78 CuTest cases</b> on eap_manager itself. The YAML suites test what those can’t reach: the FBP layer, file transfer, the live exchange.</p>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>Two YAML files share one schema and one runner. The lifecycle suite in python-fbp-api has 36 scenarios, one of them parked, and only needs a panel; it checks what the credential manager accepts and rejects, as seen over the wire. The environment suite has five, one parked, and needs the full compose environment because it’s about the actual authentication. And under both sits the CuTest suite: 78 unit tests against the manager directly, so the YAML suites don’t re-test validation logic, they test the layers around it.</aside>
+</section>

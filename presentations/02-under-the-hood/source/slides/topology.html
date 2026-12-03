@@ -1,0 +1,25 @@
+<section id="topology">
+<p class="eyebrow">02 · THE ENVIRONMENT</p>
+<h2 style="margin-bottom:32px">One namespace, one cable, six services</h2>
+<div class="fade" style="--i:0; position:relative; width:1664px; height:620px">
+<!-- FRAME 0,0,1664,620  PANEL 48,150,440,300  VETH 600,240,300,120  HOSTAPD 1040,96,576,96  RADIUS 1040,216  DHCP 1040,336  DRIVER 1040,456 ; bus x=970 y 144..504 -->
+<div style="position:absolute; left:0px; top:0px; width:1664px; height:620px; box-sizing:border-box; border:2px dashed #156B5F; border-radius:24px"></div>
+<p class="lbl" style="position:absolute; left:40px; top:28px; width:1000px; color:#156B5F">ONE NETWORK NAMESPACE · OWNED BY THE net SERVICE</p>
+<div class="box ink" style="position:absolute; left:48px; top:150px; width:440px; height:300px"><h3>panel</h3><p>The MODE=linux firmware<br>lwIP on a raw socket on sim0<br>Web server on port 80<br>192.168.156.50, via DHCP</p></div>
+<div class="box teal" style="position:absolute; left:600px; top:240px; width:300px; height:120px"><h3>veth pair</h3><p class="mono" style="color:#156B5F">sim0 ⇄ sim0host</p></div>
+<div class="box" style="position:absolute; left:1040px; top:96px; width:576px; height:96px; display:flex; gap:20px; align-items:center"><h3 style="margin:0">hostapd</h3><p>driver=wired, eap_server=0</p></div>
+<div class="box" style="position:absolute; left:1040px; top:216px; width:576px; height:96px; display:flex; gap:20px; align-items:center"><h3 style="margin:0">radius</h3><p>FreeRADIUS 3.2.3, EAP-TLS</p></div>
+<div class="box" style="position:absolute; left:1040px; top:336px; width:576px; height:96px; display:flex; gap:20px; align-items:center"><h3 style="margin:0">dhcp</h3><p>dnsmasq, one-address pool</p></div>
+<div class="box" style="position:absolute; left:1040px; top:456px; width:576px; height:96px; display:flex; gap:20px; align-items:center; background:#DCEDE8"><h3 style="margin:0">driver</h3><p>python-fbp-api, on demand</p></div>
+<x-connector x1="488" y1="300" x2="600" y2="300" head="none" style="color:#156B5F; border-width:4px"></x-connector>
+<x-connector x1="900" y1="300" x2="970" y2="300" head="none" style="color:#156B5F; border-width:4px"></x-connector>
+<x-connector x1="970" y1="144" x2="970" y2="504" head="none" style="color:#156B5F; border-width:4px"></x-connector>
+<x-connector x1="970" y1="144" x2="1040" y2="144" style="color:#156B5F; border-width:3px"></x-connector>
+<x-connector x1="970" y1="264" x2="1040" y2="264" style="color:#156B5F; border-width:3px"></x-connector>
+<x-connector x1="970" y1="384" x2="1040" y2="384" style="color:#156B5F; border-width:3px"></x-connector>
+<x-connector x1="970" y1="504" x2="1040" y2="504" style="color:#156B5F; border-width:3px"></x-connector>
+<p class="lbl" style="position:absolute; left:48px; top:500px; width:860px">sim0host is 192.168.156.1/24 · hostapd reaches radius on 127.0.0.1</p>
+</div>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>The whole environment is one network namespace, owned by a service called net. It creates a veth pair: the panel’s end is sim0, and everything else binds the other end, sim0host, at 192.168.156.1. hostapd is the wired authenticator; it relays to FreeRADIUS on localhost, since they share the namespace. dnsmasq hands the panel its address, always .50. The driver container runs the test client, and only starts when you run tests. Every service is still its own container, so we can stop RADIUS on its own, which the outage scenario needs.</aside>
+</section>

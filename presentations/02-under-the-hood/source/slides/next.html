@@ -1,0 +1,25 @@
+<section id="next">
+<p class="eyebrow">06 · NEXT STEPS</p>
+<h2>What’s unfinished, and where it could go</h2>
+<div class="g2">
+<div class="card rise" style="--i:0"><p class="num">UNFINISHED TODAY</p>
+<ul style="font-size:26px; line-height:1.5; color:#46525E; margin:0; padding-left:32px">
+<li>No CI stage; both suites run by hand</li>
+<li>A fixed settle instead of a login retry</li>
+<li>Scenario 111 parked: it needs a second root CA</li>
+<li>Win32 port compile-verified only, never run</li>
+<li>No CuTest coverage for two manager calls: DeleteConfiguration and Reauthenticate</li>
+<li>The feature switch applies on the next reauth, not live</li>
+</ul></div>
+<div class="card rise" style="--i:1; background:#0E1822"><p class="num" style="color:#5CCFBC">PROPOSALS, FOR DISCUSSION</p>
+<ul style="font-size:26px; line-height:1.5; color:#B4C2CC; margin:0; padding-left:32px">
+<li>A CI stage around run-tests.sh, which already exits non-zero</li>
+<li>JUnit XML from the runner, so CI can render the results</li>
+<li>A login retry in the runner, replacing the 25 s settle</li>
+<li>A second root in generate_test_certs.sh, to unpark 111</li>
+<li>Later, a thin pytest adapter: one test per YAML scenario</li>
+</ul></div>
+</div>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>The left side is the honest list of what isn’t done, straight from the handoff notes. The right side is a set of proposals to discuss as a team, not commitments. The cheapest win is a CI stage: run-tests.sh already returns a non-zero exit code on failure, so wrapping it is mostly plumbing, and adding JUnit XML output to the runner would let CI show per-scenario results. A pytest adapter is a later option if we want fixtures, plugins and the wider ecosystem; the YAML could stay exactly as it is, with each scenario collected as a test.</aside>
+</section>

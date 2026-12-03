@@ -1,0 +1,12 @@
+<section id="reality" class="dark">
+<p class="eyebrow">00 · WHAT EXISTS TODAY</p>
+<h2>Three facts before we start</h2>
+<div class="g3">
+<div class="card rise" style="--i:0; border-top:6px solid #5CCFBC"><p class="num">REAL FIRMWARE</p><h3>Not a mock</h3><p style="font-size:28px">The device under test is the firmware’s own <span class="hl">MODE=linux</span> target: lwIP, CycloneEAP, mbedTLS and the real credential manager.</p></div>
+<div class="card rise" style="--i:1; border-top:6px solid #5CCFBC"><p class="num">CUSTOM RUNNER</p><h3>YAML, not pytest</h3><p style="font-size:28px">A purpose-built runner drives the shipping console client. No conftest, no fixtures. We’ll map the pytest concepts onto it.</p></div>
+<div class="card warn rise" style="--i:2"><p class="num">RUN BY HAND</p><h3>No CI stage yet</h3><p style="font-size:28px">Both suites run manually today. The orchestration script already exits non-zero on failure, so CI is the obvious next step.</p></div>
+</div>
+<p class="mono rise" style="--i:3; margin-top:56px; font-size:28px; color:#F3F1EB">Last green run: <span class="hl">8 passed, 0 failed</span></p>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>I want to set expectations honestly, because part one described where we want to go. Today: the device under test is genuinely the real firmware, not a mock. The tests are defined in YAML and run by a small purpose-built runner, not pytest; later there’s a slide mapping pytest concepts onto what we have. And nothing runs in CI yet; it’s run by hand. The last full run was eight checks, all green.</aside>
+</section>

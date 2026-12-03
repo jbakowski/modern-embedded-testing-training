@@ -1,0 +1,20 @@
+<section id="dualtarget">
+<p class="eyebrow">02 · THE CORE IDEA</p>
+<h2>One codebase, two build targets</h2>
+<div class="box ink rise" style="--i:0"><h3>Application and protocol logic</h3><p>Identical source on both targets: state machines, FBP, the 802.1X supplicant, parsers, timers.</p></div>
+<div class="box teal rise" style="--i:1; margin-top:16px; display:flex; gap:24px; align-items:baseline"><h3 style="margin:0">Porting layer: the seam</h3><p>HAL and OS interfaces we own. Each target links its own implementation.</p></div>
+<div class="g2" style="margin-top:28px">
+<div class="rise" style="--i:2; display:flex; flex-direction:column; gap:12px">
+<p class="lbl">TARGET A · arm-none-eabi-gcc → firmware.elf</p>
+<div class="box"><h3>FreeRTOS Cortex-M port</h3><p>Real scheduler, real interrupts, real timing</p></div>
+<div class="box"><h3>STM32 HAL and drivers</h3><p>Ethernet MAC, UART, GPIO, flash</p></div>
+</div>
+<div class="rise" style="--i:3; display:flex; flex-direction:column; gap:12px">
+<p class="lbl" style="color:#156B5F">TARGET B · host gcc → a Linux process</p>
+<div class="box" style="background:#DCEDE8"><h3>Our RTOS layer, on pthreads</h3><p>The same task and queue API, host threads underneath</p></div>
+<div class="box" style="background:#DCEDE8"><h3>Simulated or Linux-backed drivers</h3><p>Sockets, network namespaces, files, fakes</p></div>
+</div>
+</div>
+<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<aside>The trick is not an emulator. We compile the same application code twice. On the STM32 it links the Cortex-M port of FreeRTOS and the ST HAL. On Linux it links the project’s own RTOS layer implemented on pthreads, so tasks become threads in one process, and drivers backed by Linux: a raw socket instead of the Ethernet MAC, files instead of flash. Everything above the seam is byte-for-byte the same source.</aside>
+</section>

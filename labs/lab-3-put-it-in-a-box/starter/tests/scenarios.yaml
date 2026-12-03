@@ -1,0 +1,62 @@
+# scenarios.yaml - the protocol works as specified (Lab 2).
+settings:
+  host: 127.0.0.1
+  port: 5000
+  timeout: 2.0        # seconds to wait for any single reply
+
+scenarios:
+  - id: 10
+    name: The device answers
+    steps:
+      - send: PING
+        expect: PONG
+      - send: VERSION
+        expect: ZONECTL \d+\.\d+
+
+  - id: 20
+    name: Every zone starts the scenario disarmed
+    steps:
+      - send: STATUS 1
+        expect: ZONE 1 DISARMED
+      - send: STATUS 4
+        expect: ZONE 4 DISARMED
+
+  - id: 30
+    name: Arming a zone arms only that zone
+    steps:
+      - send: ARM 2
+        expect: OK
+      - send: STATUS 2
+        expect: ZONE 2 ARMED
+      - send: STATUS 3
+        expect: ZONE 3 DISARMED
+
+  - id: 40
+    name: A trigger on an armed zone raises an alarm
+    steps:
+      - send: ARM 1
+        expect: OK
+      - send: TRIGGER 1
+        expect: OK
+      - send: STATUS 1
+        expect: ZONE 1 ALARM
+
+  - id: 50
+    name: Disarming clears an alarm
+    steps:
+      - send: ARM 1
+        expect: OK
+      - send: TRIGGER 1
+        expect: OK
+      - send: DISARM 1
+        expect: OK
+      - send: STATUS 1
+        expect: ZONE 1 DISARMED
+
+  - id: 60
+    name: Unknown commands and zones are refused
+    steps:
+      - send: HELLO
+        expect: ERR BADCMD
+      - send: ARM 9
+        expect: ERR BADZONE

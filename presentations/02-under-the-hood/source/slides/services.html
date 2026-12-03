@@ -1,0 +1,16 @@
+<section id="services">
+<p class="eyebrow">02 · THE ENVIRONMENT</p>
+<h2>Six services, three images</h2>
+<table class="rise" style="--i:0; font-size:28px">
+<tr style="background:#E7E3D9"><th style="width:14%">Service</th><th style="width:30%">Image</th><th style="width:56%">Job</th></tr>
+<tr><td>net</td><td>eap-testenv-hostapd</td><td>Creates the veth pair, turns TX offload off, holds the namespace</td></tr>
+<tr><td>panel</td><td>cpp/builder_base:2.0.0</td><td>Runs the MODE=linux firmware as root, for the raw socket</td></tr>
+<tr><td>hostapd</td><td>eap-testenv-hostapd</td><td>Wired authenticator, relays every EAP method to RADIUS</td></tr>
+<tr><td>radius</td><td>freeradius-server:3.2.3</td><td>EAP-TLS with a TLS 1.2 floor, full -X debug output</td></tr>
+<tr><td>dhcp</td><td>eap-testenv-hostapd</td><td>dnsmasq, DHCP only: the panel is always .50</td></tr>
+<tr><td>driver</td><td>eap-testenv-driver</td><td>python-fbp-api and the runner, mounted, on demand</td></tr>
+</table>
+<p class="rise" style="--i:1; margin-top:48px; font-size:28px; width:1500px">The authenticator image does triple duty. The panel reuses the existing toolchain image, because the firmware needs its 32-bit libraries.</p>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>The full cast. Only three images: the hostapd image, which also carries dnsmasq, iproute2, ethtool and tcpdump, so it serves as net, hostapd and dhcp; the stock FreeRADIUS image; and a small driver image with Python and the client’s dependencies. The panel runs in the same builder image we already use for builds. Two small decisions worth knowing: RADIUS runs with -X so a rejected handshake is readable, and DHCP has a one-address pool because the veth MAC is random on every bring-up, so a reservation can’t be keyed to it.</aside>
+</section>

@@ -1,0 +1,42 @@
+<section id="flow">
+<p class="eyebrow">05 · RUNNING IT</p>
+<h2>run-tests.sh: eight checks in three acts</h2>
+<div style="display:flex; flex-direction:column; gap:28px">
+<div class="row rise" style="--i:0; gap:16px; align-items:center">
+<p class="lbl" style="width:200px; color:#156B5F">POSITIVE</p>
+<div class="box" style="flex:1"><p>compose up, wait for port 80</p></div>
+<x-shape kind="arrow-right" style="width:32px; height:16px; background:#156B5F"></x-shape>
+<div class="box ink" style="flex:1"><p>1 · 100 provision</p></div>
+<x-shape kind="arrow-right" style="width:32px; height:16px; background:#156B5F"></x-shape>
+<div class="box ink" style="flex:1"><p>2 · 101 authenticate</p></div>
+<x-shape kind="arrow-right" style="width:32px; height:16px; background:#156B5F"></x-shape>
+<div class="box ink" style="flex:1"><p>3 · DHCP lease for .50</p></div>
+</div>
+<div class="row rise" style="--i:1; gap:16px; align-items:center">
+<p class="lbl" style="width:200px; color:#156B5F">WRONG NAME</p>
+<div class="box ink" style="flex:1"><p>4 · 110 name mismatch</p></div>
+<x-shape kind="arrow-right" style="width:32px; height:16px; background:#156B5F"></x-shape>
+<div class="box ink" style="flex:1"><p>5 · 100 re-provision</p></div>
+<x-shape kind="arrow-right" style="width:32px; height:16px; background:#156B5F"></x-shape>
+<div class="box ink" style="flex:1"><p>6 · 101 authenticate</p></div>
+<div style="width:32px"></div>
+<div style="flex:1"></div>
+</div>
+<div class="row rise" style="--i:2; gap:16px; align-items:center">
+<p class="lbl" style="width:200px; color:#156B5F">OUTAGE</p>
+<div class="box" style="flex:1"><p>stop radius</p></div>
+<x-shape kind="arrow-right" style="width:32px; height:16px; background:#156B5F"></x-shape>
+<div class="box ink" style="flex:1"><p>7 · 120 exchange stalls</p></div>
+<x-shape kind="arrow-right" style="width:32px; height:16px; background:#156B5F"></x-shape>
+<div class="box" style="flex:1"><p>start radius</p></div>
+<x-shape kind="arrow-right" style="width:32px; height:16px; background:#156B5F"></x-shape>
+<div class="box ink" style="flex:1"><p>8 · 101 recovers</p></div>
+</div>
+</div>
+<div class="row rise" style="--i:3; margin-top:56px; gap:64px">
+<p style="font-size:28px; flex:1">The runner only drives the panel. Stopping a container is the script’s job, which is why this layer exists.</p>
+<p style="font-size:28px; flex:1"><span class="mono hl">./run-tests.sh positive</span> stops after the first act. A 25 s settle follows every scenario.</p>
+</div>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>run-tests.sh is the orchestration layer above the runner, because the runner can’t stop containers. Act one: bring the environment up, wait for the panel’s web server, provision, authenticate, and confirm the panel got its DHCP lease, which proves it’s actually using the segment. Act two: the wrong server name, then put it back and authenticate again. Act three: stop RADIUS, force a fresh exchange and check it stalls, start RADIUS, check recovery. Eight checks; the dark boxes are the checks, the light ones are infrastructure steps. Note scenario 120 forces a reauth, because an already authorized session correctly stays authenticated when the server disappears.</aside>
+</section>

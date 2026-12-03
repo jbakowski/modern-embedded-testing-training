@@ -1,0 +1,27 @@
+<section id="limits" class="dark">
+<p class="eyebrow">02 · HONEST LIMITS</p>
+<h2>What the host build can and can’t tell you</h2>
+<div class="g2">
+<div class="card rise" style="--i:0; border-top:6px solid #5CCFBC"><p class="num">HOST BUILD CATCHES</p>
+<ul style="font-size:24px; line-height:1.6; color:#B4C2CC; margin:0; padding-left:32px">
+<li>Logic and state-machine bugs</li>
+<li>Protocol encoding, framing, parsing</li>
+<li>Error, retry and timeout paths</li>
+<li>Integration between modules and tasks</li>
+<li>Interop with real peers: RADIUS, servers</li>
+<li>Regressions, on every single commit</li>
+</ul></div>
+<div class="card warn rise" style="--i:1"><p class="num">ONLY THE TARGET CATCHES</p>
+<ul style="font-size:24px; line-height:1.6; color:#B4C2CC; margin:0; padding-left:32px">
+<li>Interrupt timing and priorities</li>
+<li>DMA, caches, alignment</li>
+<li>Peripheral quirks and silicon errata</li>
+<li>RAM, stack and heap limits</li>
+<li>Real-time deadlines and power</li>
+<li>PHY, link detection, the driver path</li>
+</ul></div>
+</div>
+<p class="rise" style="--i:2; margin-top:40px; font-size:28px; color:#F3F1EB">On the host build, timing is the host scheduler’s. Never trust a host result about deadlines.</p>
+<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<aside>Be explicit about this with your team and your lead, because overselling host testing is how it loses credibility. The host build is great at logic and interop. It says nothing about interrupts, DMA, memory limits or timing; the host build runs tasks as threads on a desktop scheduler. That’s what hardware-in-the-loop is for. The two complement each other.</aside>
+</section>

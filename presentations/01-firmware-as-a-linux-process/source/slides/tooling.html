@@ -1,0 +1,16 @@
+<section id="tooling">
+<p class="eyebrow">04 · TOOLING</p>
+<h2>The toolbox, layer by layer</h2>
+<table class="rise" style="--i:0">
+<tr style="background:#E7E3D9"><th style="width:16%">Layer</th><th style="width:44%">Tools</th><th style="width:40%">Job</th></tr>
+<tr><td>Build</td><td>CMake presets · arm-none-eabi-gcc · host gcc · WSL2</td><td>Two targets, one command, locally and in CI</td></tr>
+<tr><td>Unit</td><td>CuTest · hand-written fakes · gcov / lcov</td><td>Fast logic checks with the HAL mocked</td></tr>
+<tr><td>Orchestrate</td><td>pytest · fixtures · pytest-xdist</td><td>Lifecycle, parametrization, parallel runs</td></tr>
+<tr><td>Isolate</td><td>Docker Compose · network namespaces · veth</td><td>Reproducible peers and private L2 links</td></tr>
+<tr><td>Observe</td><td>tcpdump / tshark · Wireshark · scapy</td><td>Capture and assert on what crosses the wire</td></tr>
+<tr><td>Integrate</td><td>CI runner · JUnit XML · build artifacts</td><td>Per-PR gate, nightly full matrix</td></tr>
+<tr><td>Analyze</td><td>Elasticsearch · Kibana</td><td>Trends, flakiness, failure clustering</td></tr>
+</table>
+<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<aside>Nothing here is exotic, and that’s the point: these are mainstream tools with big communities. The embedded-specific part is mostly in the build layer, getting one CMake tree to produce both the STM32 image and the Linux process, and in the isolate layer, where network namespaces and veth pairs give us private layer-2 links that behave like a cable between two devices.</aside>
+</section>

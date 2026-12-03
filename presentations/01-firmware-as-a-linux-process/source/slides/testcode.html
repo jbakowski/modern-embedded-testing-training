@@ -1,0 +1,14 @@
+<section id="testcode" class="dark">
+<p class="eyebrow">05 · CASE STUDY · FROM scenarios.yaml</p>
+<h2>What a test looks like</h2>
+<div class="code rise" style="--i:0">
+<p>- id: <span class="s">110</span><br>&#160;&#160;name: A server name the certificate does not carry is refused<br>&#160;&#160;stage: { radius_name: wrong.test.example }<br>&#160;&#160;<span class="k">apply</span>: SERVER_NAME<br>&#160;&#160;<span class="k">dot1x</span>: true<br>&#160;&#160;<span class="k">reauth</span>: true<br>&#160;&#160;<span class="s">expect_stage</span>: RETRY_WAIT<br>&#160;&#160;<span class="s">expect_failure</span>: TLS_SERVER_NAME_MISMATCH<br>&#160;&#160;status_timeout: 120</p>
+</div>
+<div class="g3" style="margin-top:40px">
+<div class="rise" style="--i:1"><h3>No code per test</h3><p>A scenario is data. The runner turns it into keypresses and checks.</p></div>
+<div class="rise" style="--i:2"><h3>Setup, action, expectation</h3><p>Stage a wrong name, apply it, reauthenticate, then expect a refusal.</p></div>
+<div class="rise" style="--i:3"><h3>Asserts on the panel itself</h3><p>Its own stage and failure reason, polled with a timeout.</p></div>
+</div>
+<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<aside>A real scenario, trimmed slightly. It stages a RADIUS server name the server’s certificate doesn’t carry, applies only that resource, switches 802.1X on and forces a reauthentication. The panel accepts the name, because nothing on the panel can know it’s wrong; the failure can only appear during the TLS handshake, and the test expects exactly that: RETRY_WAIT with a server-name mismatch. Adding a case is a few lines of YAML. Part two shows the runner behind it.</aside>
+</section>

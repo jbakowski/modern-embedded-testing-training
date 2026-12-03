@@ -1,0 +1,21 @@
+<section id="pipeline" class="dark">
+<p class="eyebrow">04 · THE RUNNER</p>
+<h2>From YAML file to exit code</h2>
+<div class="row rise" style="--i:0; gap:16px; align-items:stretch">
+<div class="box" style="flex:1"><p class="lbl" style="color:#5CCFBC; margin-bottom:10px">1 · LOAD</p><h3>yaml.safe_load</h3><p>settings become the suite config</p></div>
+<x-shape kind="arrow-right" style="width:48px; height:24px; align-self:center; background:#5CCFBC"></x-shape>
+<div class="box" style="flex:1"><p class="lbl" style="color:#5CCFBC; margin-bottom:10px">2 · FILTER</p><h3>Select scenarios</h3><p>--only by id; parked ones need --all</p></div>
+<x-shape kind="arrow-right" style="width:48px; height:24px; align-self:center; background:#5CCFBC"></x-shape>
+<div class="box" style="flex:1"><p class="lbl" style="color:#5CCFBC; margin-bottom:10px">3 · FIXTURES</p><h3>ensure_fixtures()</h3><p>Regenerate certificates older than five days</p></div>
+</div>
+<div class="row rise" style="--i:1; gap:16px; align-items:stretch; margin-top:32px">
+<div class="box" style="flex:1"><p class="lbl" style="color:#5CCFBC; margin-bottom:10px">4 · RUN</p><h3>run_scenario()</h3><p>One client process per scenario; returns what really happened</p></div>
+<x-shape kind="arrow-right" style="width:48px; height:24px; align-self:center; background:#5CCFBC"></x-shape>
+<div class="box" style="flex:1"><p class="lbl" style="color:#5CCFBC; margin-bottom:10px">5 · CHECK</p><h3>check()</h3><p>Compare against every expect_* key</p></div>
+<x-shape kind="arrow-right" style="width:48px; height:24px; align-self:center; background:#5CCFBC"></x-shape>
+<div class="box accent" style="flex:1"><p class="lbl" style="color:#5CCFBC; margin-bottom:10px">6 · REPORT</p><h3>PASS or FAIL</h3><p style="color:#CFE3DE">Argv to reproduce, expected vs got, non-zero exit on any failure</p></div>
+</div>
+<p class="rise" style="--i:2; margin-top:48px; font-size:28px; color:#F3F1EB; width:1500px">Why five days? Some fixtures are dated from the moment they’re made, so a stale set ends up holding an expired certificate where an expiring one is wanted.</p>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>The runner’s main function, step by step. Load the YAML, filter by id or by the enabled flag, make sure the certificate fixtures are fresh, then run each scenario as its own client process. run_scenario returns a dictionary of what actually happened; check compares it with the expectations and returns the mismatches. The report prints PASS or FAIL per scenario, the exact command line to reproduce it, and expected versus got for each mismatch. The fixture age check is a nice detail: some certificates are generated as “expiring soon”, which only stays true for a few days.</aside>
+</section>

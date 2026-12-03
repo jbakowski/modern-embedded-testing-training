@@ -1,0 +1,19 @@
+<section id="dot1x" class="dark">
+<p class="eyebrow">05 · CASE STUDY</p>
+<h2>802.1X in one slide</h2>
+<div class="rise" style="--i:0; position:relative; width:1664px; height:230px">
+<!-- SUP 0,0,440,230  AUTH 612,0,440,230  SRV 1224,0,440,230 -->
+<div class="box accent" style="position:absolute; left:0px; top:0px; width:440px; height:230px"><p class="lbl" style="color:#5CCFBC; margin-bottom:16px">SUPPLICANT</p><h3>Our firmware</h3><p>Asks to join and proves its identity</p></div>
+<div class="box" style="position:absolute; left:612px; top:0px; width:440px; height:230px"><p class="lbl" style="margin-bottom:16px">AUTHENTICATOR</p><h3>Switch port</h3><p>Relays EAP, keeps the port closed until told otherwise</p></div>
+<div class="box" style="position:absolute; left:1224px; top:0px; width:440px; height:230px"><p class="lbl" style="margin-bottom:16px">AUTH SERVER</p><h3>RADIUS</h3><p>Checks the certificate and decides</p></div>
+<x-connector x1="440" y1="115" x2="612" y2="115" head="both" style="color:#5CCFBC; border-width:3px"></x-connector>
+<x-connector x1="1052" y1="115" x2="1224" y2="115" head="both" style="color:#5CCFBC; border-width:3px"></x-connector>
+<p class="lbl" style="position:absolute; left:440px; top:62px; width:172px; text-align:center; color:#F3F1EB">EAPOL</p>
+<p class="lbl" style="position:absolute; left:440px; top:132px; width:172px; text-align:center">layer 2</p>
+<p class="lbl" style="position:absolute; left:1052px; top:62px; width:172px; text-align:center; color:#F3F1EB">RADIUS</p>
+<p class="lbl" style="position:absolute; left:1052px; top:132px; width:172px; text-align:center">UDP</p>
+</div>
+<p class="lede rise" style="--i:1; margin-top:80px; color:#F3F1EB; width:1500px">The port stays closed until the server says yes. With EAP-TLS, both sides prove who they are with X.509 certificates, which makes certificate handling the riskiest code in the device.</p>
+<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<aside>A quick refresher for anyone who hasn’t touched 802.1X. Three roles: the supplicant is our device, the authenticator is the switch port, the authentication server is RADIUS. The device talks EAP over Ethernet, called EAPOL, to the switch; the switch relays it to RADIUS over UDP. With EAP-TLS the device presents a client certificate and must validate the server’s. Lots of state, lots of timers, lots of ways to fail: perfect for automated testing.</aside>
+</section>

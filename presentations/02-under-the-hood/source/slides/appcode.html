@@ -1,0 +1,18 @@
+<section id="appcode" class="dark">
+<p class="eyebrow">03 · DRIVING THE PANEL</p>
+<h2 style="margin-bottom:32px">Turning a menu into an API</h2>
+<div class="g2" style="gap:40px">
+<div class="rise" style="--i:0; display:flex; flex-direction:column; gap:16px">
+<p class="lbl">App.wait · simplified from runner.py</p>
+<div class="code" style="flex:1"><p><span class="k">def</span> wait(self, pattern, timeout=45):<br>&#160;&#160;&#160;&#160;rx = re.compile(pattern)<br>&#160;&#160;&#160;&#160;deadline = time.time() + timeout<br>&#160;&#160;&#160;&#160;<span class="k">while</span> time.time() &lt; deadline:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;m = rx.search(self.buf, self.pos)<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">if</span> m:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="c"># resume after the match</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;self.pos = m.end()<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">return</span> m<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;time.sleep(0.05)<br>&#160;&#160;&#160;&#160;<span class="k">return</span> None</p></div>
+</div>
+<div class="rise" style="--i:1; display:flex; flex-direction:column; gap:16px">
+<p class="lbl">run_scenario · the first steps</p>
+<div class="code"><p>app.send(<span class="s">"c"</span>)<br><span class="k">if not</span> app.wait(<span class="s">r"FbpStatus\.CONNECTED"</span>, 20):<br>&#160;&#160;&#160;&#160;<span class="k">raise</span> Failure(<span class="s">"never connected"</span>)<br>app.send(<span class="s">"i"</span>)<br><span class="k">if not</span> app.wait(<span class="s">r"FBP: login OK"</span>, 20):<br>&#160;&#160;&#160;&#160;<span class="k">raise</span> Failure(<span class="s">"login rejected"</span>)<br>app.send(<span class="s">"t"</span>)&#160;&#160;<span class="c"># panel clock first</span></p></div>
+<p style="font-size:28px; color:#F3F1EB">A missing line is a failure with a reason, never a hang.</p>
+<p>Certificate validity is judged against the panel’s clock, and an emulated panel has no sane one. So the runner sets it before anything is validated.</p>
+</div>
+</div>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>Two small ideas make the keypress approach robust. First, wait keeps a cursor into the output, so a pattern can never match a line that was already consumed by an earlier step. Second, every wait has a timeout, and every caller turns a timeout into a Failure with a sentence saying what didn’t happen. A scenario fails with “never connected” or “login rejected”, never by hanging forever. The real wait also holds a lock and checks whether the process has exited; that’s left out here for space. And note the clock: an emulated panel has no meaningful time, so certificate validity checks would be nonsense until the runner sets it.</aside>
+</section>

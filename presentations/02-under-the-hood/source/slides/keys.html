@@ -1,0 +1,26 @@
+<section id="keys">
+<p class="eyebrow">04 · YAML SUITES</p>
+<h2>The schema in three groups</h2>
+<div class="g3">
+<div class="card rise" style="--i:0; padding:32px; gap:14px"><p class="num" style="margin-bottom:6px">SET UP</p>
+<div><p class="mono hl">settings</p><p>Suite-wide; becomes the client’s argv</p></div>
+<div><p class="mono hl">stage.fullchain / trust_ca</p><p>Fixtures uploaded into PENDING</p></div>
+<div><p class="mono hl">stage.key_password / radius_name</p><p>Override; null means “don’t set it”</p></div>
+<div><p class="mono hl">reset_pending / reset_active</p><p>Clean PENDING by default; wiping ACTIVE is opt-in</p></div>
+</div>
+<div class="card rise" style="--i:1; padding:32px; gap:14px"><p class="num" style="margin-bottom:6px">ACT</p>
+<div><p class="mono hl">apply / delete_active / delete_pending</p><p>The action under test, with a resource mask: ALL, a name, a list or a number</p></div>
+<div><p class="mono hl">dot1x</p><p>Write the feature switch on or off</p></div>
+<div><p class="mono hl">reauth</p><p>Force a fresh authentication</p></div>
+</div>
+<div class="card rise" style="--i:2; padding:32px; gap:14px; background:#0E1822"><p class="num" style="margin-bottom:6px; color:#5CCFBC">EXPECT</p>
+<div><p class="mono" style="color:#5CCFBC">expect_issues / expect_promoted</p><p style="color:#B4C2CC">What the apply reported</p></div>
+<div><p class="mono" style="color:#5CCFBC">expect_stage + status_timeout</p><p style="color:#B4C2CC">Poll getEapStatus until it matches</p></div>
+<div><p class="mono" style="color:#5CCFBC">expect_failure</p><p style="color:#B4C2CC">The last failure reason</p></div>
+<div><p class="mono" style="color:#5CCFBC">expect_dot1x / _reauth / _delete_*</p><p style="color:#B4C2CC">Did that action succeed</p></div>
+</div>
+</div>
+<p class="rise" style="--i:3; margin-top:40px; font-size:28px">Selection: <span class="hl">--only 100,101</span> matches ids. <span class="hl">enabled: false</span> parks a scenario unless <span class="hl">--all</span> is given.</p>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>The whole schema fits on one slide, in three groups. Setup keys say what state the panel should be in: staged files, passwords, server name, and whether to reset. Action keys are the thing under test. Expectation keys say what should come back, either from the action itself or from the panel’s own status. Masks and issue bits can be written by name, as a list of names, or as a number, so the YAML stays readable. Selection is deliberately minimal: run specific ids, or include the parked ones.</aside>
+</section>

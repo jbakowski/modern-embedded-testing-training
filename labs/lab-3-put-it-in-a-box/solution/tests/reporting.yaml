@@ -1,0 +1,17 @@
+# reporting.yaml - alarms reach the station (Lab 3).
+settings:
+  host: 127.0.0.1
+  port: 5000
+  timeout: 2.0
+
+scenarios:
+  - id: 200
+    name: An alarm reaches the station and is acknowledged
+    steps:
+      - send: ARM 2
+        expect: OK
+      - send: TRIGGER 2
+        expect: OK
+      - send: QUEUE
+        expect: QUEUE 0 DROPPED \d+
+        within: 5

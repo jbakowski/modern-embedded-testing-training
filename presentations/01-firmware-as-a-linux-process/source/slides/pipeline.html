@@ -1,0 +1,26 @@
+<section id="pipeline">
+<p class="eyebrow">05 · CASE STUDY</p>
+<h2>How it runs today, and where CI fits</h2>
+<p class="lbl rise" style="--i:0; color:#156B5F; margin-bottom:16px">TODAY · by hand</p>
+<div class="row rise" style="--i:0; gap:16px; align-items:stretch">
+<div class="box" style="flex:1"><h3>Build both targets</h3><p>The panel image and the Linux process</p></div>
+<x-shape kind="arrow-right" style="width:48px; height:24px; align-self:center; background:#156B5F"></x-shape>
+<div class="box" style="flex:1"><h3>Unit tests</h3><p>78 CuTest cases on the credential manager</p></div>
+<x-shape kind="arrow-right" style="width:48px; height:24px; align-self:center; background:#156B5F"></x-shape>
+<div class="box" style="flex:1"><h3>run-tests.sh</h3><p>Eight checks against the live environment</p></div>
+<x-shape kind="arrow-right" style="width:48px; height:24px; align-self:center; background:#156B5F"></x-shape>
+<div class="box ink" style="flex:1"><h3>Read the result</h3><p>Exit code, and the logs when red</p></div>
+</div>
+<p class="lbl rise" style="--i:2; color:#156B5F; margin-top:56px; margin-bottom:16px">NEXT · proposed for CI</p>
+<div class="row rise" style="--i:2; gap:16px; align-items:stretch">
+<div class="box" style="flex:1"><h3>Every push</h3><p>Build both targets, run CuTest</p></div>
+<x-shape kind="arrow-right" style="width:48px; height:24px; align-self:center; background:#156B5F"></x-shape>
+<div class="box" style="flex:1"><h3>Lifecycle suite</h3><p>Needs only a panel, so it’s cheap</p></div>
+<x-shape kind="arrow-right" style="width:48px; height:24px; align-self:center; background:#156B5F"></x-shape>
+<div class="box" style="flex:1"><h3>run-tests.sh as a gate</h3><p>It already exits non-zero on failure</p></div>
+<x-shape kind="arrow-right" style="width:48px; height:24px; align-self:center; background:#156B5F"></x-shape>
+<div class="box ink" style="flex:1"><h3>Results as data</h3><p>JUnit output, then trends</p></div>
+</div>
+<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<aside>Honest status: today this all runs by hand. Build, run the unit tests, run the orchestration script, read the exit code and the logs. The second row is a proposal, not something that exists: the cheapest win is putting run-tests.sh into CI as a gate, because it already returns a non-zero exit code. JUnit output from the runner would let CI show per-scenario results, and from there we can start treating results as data.</aside>
+</section>

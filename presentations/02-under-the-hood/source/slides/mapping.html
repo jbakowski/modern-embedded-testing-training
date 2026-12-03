@@ -1,0 +1,17 @@
+<section id="mapping">
+<p class="eyebrow">04 · IF YOU KNOW PYTEST</p>
+<h2>pytest concepts, and what we have instead</h2>
+<table class="rise" style="--i:0; font-size:28px">
+<tr style="background:#E7E3D9"><th style="width:30%">pytest</th><th style="width:70%">This setup</th></tr>
+<tr><td>Session fixture</td><td>The settings block, and ensure_fixtures() once per run</td></tr>
+<tr><td>Function fixture</td><td>The per-scenario stage block, plus the resets</td></tr>
+<tr><td>Autouse fixture</td><td>reset_pending, which is true unless a scenario opts out</td></tr>
+<tr><td>Teardown</td><td>None: the next scenario’s reset is the cleanup, so order matters</td></tr>
+<tr><td>Markers, -m</td><td>enabled: false with --all, plus --only by id</td></tr>
+<tr><td>Parametrization</td><td>Separate scenarios; there’s no matrix expansion</td></tr>
+<tr><td>conftest, plugins</td><td>None</td></tr>
+<tr><td>Reporting</td><td>stdout, plus a non-zero exit code</td></tr>
+</table>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>For anyone who expected pytest, here’s the honest mapping. Most pytest ideas have an equivalent, just simpler and specific to this problem. The two real gaps are teardown, because scenarios clean up by resetting at the start of the next one, which makes ordering matter, and reporting, which is console output only, with no JUnit XML. Both matter once this goes into CI, and we’ll come back to that on the next-steps slide.</aside>
+</section>

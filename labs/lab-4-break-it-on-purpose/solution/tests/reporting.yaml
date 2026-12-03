@@ -1,0 +1,55 @@
+# reporting.yaml - alarms reach the station, even across an outage (Labs 3 and 4).
+# 210, 220 and 230 need the station stopped or started around them:
+# run-tests.sh does that; run them alone only if you do it by hand.
+settings:
+  host: 127.0.0.1
+  port: 5000
+  timeout: 2.0
+
+scenarios:
+  - id: 200
+    name: An alarm reaches the station and is acknowledged
+    steps:
+      - send: ARM 2
+        expect: OK
+      - send: TRIGGER 2
+        expect: OK
+      - send: QUEUE
+        expect: QUEUE 0 DROPPED \d+
+        within: 5
+
+  - id: 210
+    name: With the station down, the alarm stays pending
+    enabled: false        # needs the station stopped
+    steps:
+      - send: ARM 3
+        expect: OK
+      - send: TRIGGER 3
+        expect: OK
+      - send: QUEUE
+        expect: QUEUE 1 DROPPED \d+
+        hold: 3
+
+  - id: 230
+    name: With the station down, the queue fills and then drops
+    enabled: false        # needs the station stopped, after 210
+    steps:
+      - repeat: 20
+        steps:
+          - send: ARM 1
+            expect: OK
+          - send: TRIGGER 1
+            expect: OK
+          - send: DISARM 1
+            expect: OK
+      - send: QUEUE
+        expect: QUEUE 17 DROPPED [1-9]\d*
+
+  - id: 220
+    name: When the station returns, the backlog drains
+    enabled: false        # needs the station started again
+    reset: false
+    steps:
+      - send: QUEUE
+        expect: QUEUE 0 DROPPED \d+
+        within: 15

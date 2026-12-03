@@ -1,0 +1,7 @@
+<section id="statement" class="deep full" data-transition="fade">
+<div style="flex:1"></div>
+<h1 class="rise" style="--i:0; width:1500px">Most bugs live in logic. Logic doesn’t need a board.</h1>
+<p class="lede rise" style="--i:1; margin-top:56px; width:1300px; color:#CFE3DE">State machines, parsers, protocol handling, timeouts, error paths. All of it compiles for x86 as happily as for Cortex-M.</p>
+<div style="flex:1"></div>
+<aside>This is the core bet of the whole talk. The hardware-specific part of our firmware, the drivers and the peripheral setup, is real and needs real hardware. But it’s a thin layer. The bulk of the code, and the bulk of the bugs, sit above it. If we can run that bulk somewhere cheap, we can test it constantly.</aside>
+</section>

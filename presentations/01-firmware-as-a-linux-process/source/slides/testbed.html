@@ -1,0 +1,29 @@
+<section id="testbed">
+<p class="eyebrow">05 · CASE STUDY</p>
+<h2 style="margin-bottom:32px">The testbed: three roles, one namespace</h2>
+<div class="fade" style="--i:0; position:relative; width:1664px; height:620px">
+<!-- P 0,0,1664,96  DUT 0,236,440,160  HAP 612,236,440,160  RAD 1224,236,440,160  EV 0,524,1664,96 -->
+<div class="box ink" style="position:absolute; left:0px; top:0px; width:1664px; height:96px; display:flex; gap:24px; align-items:center"><h3 style="margin:0">YAML runner + console client</h3><p>runner.py drives console_app.py · run-tests.sh orchestrates the containers</p></div>
+<div class="box" style="position:absolute; left:0px; top:236px; width:440px; height:160px; background:#DCEDE8"><h3>Supplicant: our firmware</h3><p>MODE=linux build, lwIP on a raw socket on sim0</p></div>
+<div class="box" style="position:absolute; left:612px; top:236px; width:440px; height:160px"><h3>Authenticator: hostapd</h3><p>driver=wired, relays EAP to RADIUS</p></div>
+<div class="box" style="position:absolute; left:1224px; top:236px; width:440px; height:160px"><h3>Auth server: FreeRADIUS</h3><p>EAP-TLS, certificates from one generator</p></div>
+<div class="box teal" style="position:absolute; left:0px; top:524px; width:1664px; height:96px; display:flex; gap:24px; align-items:center"><h3 style="margin:0">Evidence</h3><p>container logs · tcpdump on sim0host · -vv FBP frames · the panel’s own status</p></div>
+<x-connector x1="440" y1="316" x2="612" y2="316" head="both" style="color:#156B5F; border-width:3px"></x-connector>
+<x-connector x1="1052" y1="316" x2="1224" y2="316" head="both" style="color:#156B5F; border-width:3px"></x-connector>
+<x-connector x1="220" y1="96" x2="220" y2="236" style="color:#0E1822; border-width:3px"></x-connector>
+<x-connector x1="832" y1="96" x2="832" y2="236" style="color:#0E1822; border-width:3px"></x-connector>
+<x-connector x1="1444" y1="96" x2="1444" y2="236" style="color:#0E1822; border-width:3px"></x-connector>
+<x-connector x1="220" y1="396" x2="220" y2="524" style="color:#5D6670; border-width:3px; border-style:dashed"></x-connector>
+<x-connector x1="832" y1="396" x2="832" y2="524" style="color:#5D6670; border-width:3px; border-style:dashed"></x-connector>
+<x-connector x1="1444" y1="396" x2="1444" y2="524" style="color:#5D6670; border-width:3px; border-style:dashed"></x-connector>
+<p class="lbl" style="position:absolute; left:440px; top:262px; width:172px; text-align:center; color:#156B5F">EAPOL</p>
+<p class="lbl" style="position:absolute; left:440px; top:332px; width:172px; text-align:center">veth</p>
+<p class="lbl" style="position:absolute; left:1052px; top:262px; width:172px; text-align:center; color:#156B5F">RADIUS</p>
+<p class="lbl" style="position:absolute; left:1052px; top:332px; width:172px; text-align:center">UDP</p>
+<p class="lbl" style="position:absolute; left:240px; top:148px; width:180px">FBP</p>
+<p class="lbl" style="position:absolute; left:852px; top:148px; width:220px">compose up</p>
+<p class="lbl" style="position:absolute; left:1464px; top:148px; width:190px">stop / start</p>
+</div>
+<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<aside>Three roles, and since part two goes deep, just the shape here. Our firmware’s Linux build is the supplicant. hostapd with the wired driver plays the switch port. FreeRADIUS is the authentication server. They all share one network namespace, and the panel’s end of a veth pair is the cable. Tests are YAML scenarios executed by a small runner that drives the shipping console client over FBP; run-tests.sh brings the containers up and stops and starts RADIUS for the outage test. Evidence today is the container logs, tcpdump on the authenticator side, and the client’s verbose FBP output.</aside>
+</section>

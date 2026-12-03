@@ -1,0 +1,21 @@
+<section id="dut">
+<p class="eyebrow">03 · METHOD · A PATTERN</p>
+<h2>Abstract over the DUT, not the container</h2>
+<div class="row" style="gap:64px; align-items:flex-start">
+<div style="width:620px; display:flex; flex-direction:column; align-items:stretch">
+<div class="box rise" style="--i:0"><h3>Test suites</h3><p>802.1X, RPC, and whatever comes next</p></div>
+<x-shape kind="arrow-down" class="fade" style="--i:1; width:32px; height:24px; margin:14px 0; align-self:center; background:#156B5F"></x-shape>
+<div class="box teal rise" style="--i:1"><h3>Dut interface</h3><p class="mono" style="color:#156B5F">start · stop · rpc · logs · net</p></div>
+<x-shape kind="arrow-down" class="fade" style="--i:2; width:32px; height:24px; margin:14px 0; align-self:center; background:#156B5F"></x-shape>
+<div class="g2 rise" style="--i:2; gap:16px">
+<div class="box ink"><h3>ContainerDut</h3><p>The Linux build in a container</p></div>
+<div class="box ink"><h3>HardwareDut</h3><p>The STM32 on a rig</p></div>
+</div>
+</div>
+<div class="code rise" style="--i:3; flex:1">
+<p><span class="k">class</span> Dut(Protocol):<br>&#160;&#160;&#160;&#160;<span class="k">def</span> start(self) -&gt; None: ...<br>&#160;&#160;&#160;&#160;<span class="k">def</span> stop(self) -&gt; None: ...<br>&#160;&#160;&#160;&#160;<span class="k">def</span> rpc(self, frame: bytes) -&gt; bytes: ...<br>&#160;&#160;&#160;&#160;<span class="k">def</span> logs(self) -&gt; str: ...<br>&#160;&#160;&#160;&#160;net: NetHandle<br><br><span class="s">@pytest.fixture(scope="session")</span><br><span class="k">def</span> dut(request) -&gt; Dut:<br>&#160;&#160;&#160;&#160;target = request.config.getoption(<span class="s">"--target"</span>)<br>&#160;&#160;&#160;&#160;<span class="k">if</span> target == <span class="s">"hardware"</span>:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">return</span> HardwareDut.from_rig()<br>&#160;&#160;&#160;&#160;<span class="k">return</span> ContainerDut.from_image()</p>
+</div>
+</div>
+<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<aside>This is the single design decision I’d push hardest on. If the container is baked into your fixtures, every suite gets rewritten when the rig arrives. Tests talk to a DUT interface: start, stop, send RPC, read logs, get a network handle. One implementation drives a container running the Linux build; another drives a real board on a rig. This is a pattern to grow into, not something we have today: our current suites talk to the panel through the console client, as part two shows. Same test IDs, two targets, and you finally get a real answer to “does the container result predict the hardware result?”</aside>
+</section>

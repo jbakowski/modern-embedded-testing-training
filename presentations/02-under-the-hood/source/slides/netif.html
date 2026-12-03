@@ -1,0 +1,17 @@
+<section id="netif" class="dark">
+<p class="eyebrow">01 · THE DEVICE UNDER TEST</p>
+<h2 style="margin-bottom:32px">How the Linux build gets its network</h2>
+<div class="g2" style="gap:40px">
+<div class="rise" style="--i:0; display:flex; flex-direction:column; gap:16px">
+<p class="lbl">RECEIVE · a raw socket bound to sim0</p>
+<div class="code" style="flex:1"><p><span class="c">/* Docker veth does not support libpcap’s</span><br><span class="c">&#160;&#160;&#160;timestamp ioctl reliably: AF_PACKET */</span><br>raw_socket = socket(<span class="k">AF_PACKET</span>, SOCK_RAW,<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;htons(ETH_P_ALL));<br>bind_addr.sll_ifindex =<br>&#160;&#160;&#160;&#160;if_nametoindex(ETH_DEV_NAME);<br><br><span class="c">/* system.ini: [Linux] ETH=sim0 */</span></p></div>
+</div>
+<div class="rise" style="--i:1; display:flex; flex-direction:column; gap:16px">
+<p class="lbl">DISPATCH · the ethertype switch, simplified</p>
+<div class="code" style="flex:1"><p><span class="k">switch</span> (type) {<br><span class="k">case</span> ETHTYPE_IP:<br><span class="k">case</span> ETHTYPE_ARP:<br><span class="s">#if LWIP_DOT1X</span><br><span class="k">case</span> ETHTYPE_EAPOL:&#160;&#160;&#160;&#160;&#160;<span class="s">/* the added line */</span><br><span class="s">#endif</span><br>&#160;&#160;&#160;&#160;netif-&gt;input(p, netif);<br>&#160;&#160;&#160;&#160;<span class="k">break</span>;<br><span class="k">default</span>:<br>&#160;&#160;&#160;&#160;pbuf_free(p);&#160;&#160;&#160;&#160;&#160;&#160;<span class="c">/* silently dropped */</span><br>}</p></div>
+</div>
+</div>
+<p class="rise" style="--i:2; margin-top:36px; font-size:28px; color:#F3F1EB">Without that one case, every EAP request was freed before lwIP saw it. The panel just sat there.</p>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>The Linux network driver lives in Platform/Linux/lwip2/netif/ethernetif.c. It opens an AF_PACKET raw socket on the interface named in system.ini, here sim0; it used to use libpcap, but Docker’s veth doesn’t support libpcap’s timestamp ioctl reliably. The receive loop switches on ethertype and only passes IP, ARP and PPPoE up to lwIP; everything else is freed. EAPOL had to be added, behind LWIP_DOT1X. Before that, the authenticator was sending identity requests and the firmware never saw one. The right-hand snippet is simplified from the real switch.</aside>
+</section>

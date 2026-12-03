@@ -1,0 +1,46 @@
+# compose.yml - the zonectl test environment (Lab 3).
+#
+# Every service joins ONE network namespace, owned by `net`, so they all
+# reach each other on 127.0.0.1 and any one of them can be stopped alone.
+
+name: zonectl
+
+services:
+  net:                                   # holds the namespace; does nothing else
+    build: { context: ., dockerfile: docker/Dockerfile.tools }
+    image: zonectl-tools
+    command: ["sleep", "infinity"]
+    init: true
+
+  firmware:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.firmware
+      args: { BUGS: "${BUGS:-}" }
+    image: zonectl-firmware
+    network_mode: "service:net"
+    environment:
+      STATION_HOST: 127.0.0.1
+      STATION_PORT: "6000"
+    depends_on: [net]
+    healthcheck:                         # healthy = it answers PING, not "the process exists"
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/5000 && echo PING >&3 && read -t 2 reply <&3 && [ \"$$reply\" = PONG ]"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+
+  station:
+    image: zonectl-tools
+    network_mode: "service:net"
+    command: ["python3", "-u", "/tools/station.py"]
+    volumes: ["./tools:/tools:ro"]
+    depends_on: [net]
+
+  tests:                                 # never started by `up`; run it on demand
+    image: zonectl-tools
+    network_mode: "service:net"
+    profiles: ["tools"]
+    working_dir: /tests
+    volumes: ["./tests:/tests"]
+    depends_on:
+      firmware: { condition: service_healthy }

@@ -1,0 +1,17 @@
+<section id="ladder">
+<p class="eyebrow">03 · METHOD</p>
+<h2>Climb the test ladder</h2>
+<div class="g4" style="align-items:start">
+<div class="card rise" style="--i:0; margin-top:108px; padding:32px"><p class="num">RUNG 1</p><h3>Unit tests</h3><p>CuTest on the host, HAL mocked. Pure logic, no OS.</p><p class="lbl" style="margin-top:20px">milliseconds<br>every commit</p></div>
+<div class="card rise" style="--i:1; margin-top:72px; padding:32px"><p class="num">RUNG 2</p><h3>Firmware as a process</h3><p>The Linux build, driven over its own protocol.</p><p class="lbl" style="margin-top:20px">seconds<br>every commit</p></div>
+<div class="card rise" style="--i:2; margin-top:36px; padding:32px"><p class="num">RUNG 3</p><h3>System in containers</h3><p>The DUT plus real peers in isolated networks.</p><p class="lbl" style="margin-top:20px">minutes<br>every PR, nightly</p></div>
+<div class="card rise" style="--i:3; padding:32px; background:#0E1822"><p class="num" style="color:#E3A23B">RUNG 4</p><h3 style="color:#F3F1EB">Hardware in the loop</h3><p style="color:#B4C2CC">Real STM32 on a rig, running the same suites.</p><p class="lbl" style="margin-top:20px; color:#8C9AA5">slowest, scarce<br>nightly, release</p></div>
+</div>
+<div class="fade" style="--i:4; margin-top:48px; height:8px; border-radius:4px; background:linear-gradient(90deg, #156B5F, #E3A23B)"></div>
+<div class="row fade" style="--i:4; margin-top:16px; justify-content:space-between">
+<p class="lbl">← fast · cheap · run constantly</p>
+<p class="lbl">slow · scarce · closest to reality →</p>
+</div>
+<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<aside>Each rung trades speed for fidelity. Push every test as low as it can go: if a unit test can catch it, don’t spend a container on it. If a container can catch it, don’t spend the rig on it. The rig is the scarcest thing we have, so it should only run what genuinely needs silicon. Note rung 4 runs the same suites as rung 3; we’ll see how on the next slides.</aside>
+</section>

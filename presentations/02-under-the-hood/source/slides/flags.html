@@ -1,0 +1,11 @@
+<section id="flags">
+<p class="eyebrow">01 · THE DEVICE UNDER TEST</p>
+<h2>Three build switches, deliberately scoped</h2>
+<div class="g3">
+<div class="card rise" style="--i:0"><p class="num">USE_DOT1X</p><p class="lbl" style="margin-bottom:16px">Platform/platcfg.h</p><h3>Starts the supplicant</h3><p style="font-size:28px">On for the host platforms only under <span class="hl">EMULATOR</span>. The host build also serves database, codegen and unit-test modes, and CycloneEAP there would break CuTest.</p></div>
+<div class="card rise" style="--i:1"><p class="num">LWIP_DOT1X</p><p class="lbl" style="margin-bottom:16px">lwip2/port/lwipopts.h</p><h3>Routes EAPOL up</h3><p style="font-size:28px">Enables the driver case from the last slide and the hook in lwIP’s ethernet input that hands EAPOL frames to the supplicant.</p></div>
+<div class="card rise" style="--i:2; background:#0E1822"><p class="num" style="color:#E3A23B">SANITIZER=false</p><p class="lbl" style="margin-bottom:16px; color:#8C9AA5">mk/config/Linux-x86_64_gcc.mk</p><h3 style="color:#F3F1EB">Build without ASan</h3><p style="font-size:28px; color:#B4C2CC">It defaults to true. The ASan binary reserves so much address space that a host memory watchdog kills it.</p></div>
+</div>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>Three switches make 802.1X work in the host build. USE_DOT1X is what starts the supplicant at all, and it’s scoped to EMULATOR rather than the whole platform, because the same host platform builds the database, code generation and CuTest modes. LWIP_DOT1X turns on the EAPOL path through lwIP. And SANITIZER must be false for the device under test, or the address-sanitizer build gets killed by a memory watchdog. That one is a gotcha we’ll come back to.</aside>
+</section>

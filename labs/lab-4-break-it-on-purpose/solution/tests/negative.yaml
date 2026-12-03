@@ -1,0 +1,90 @@
+# negative.yaml - the device survives bad input and refuses bad requests (Lab 4).
+settings:
+  host: 127.0.0.1
+  port: 5000
+  timeout: 2.0
+
+scenarios:
+  - id: 300
+    name: An empty line is a bad command
+    steps:
+      - send: ""
+        expect: ERR BADCMD
+
+  - id: 301
+    name: Commands are case-sensitive
+    steps:
+      - send: ping
+        expect: ERR BADCMD
+
+  - id: 302
+    name: Zone numbers outside 1-4, or not numbers, are refused
+    steps:
+      - send: ARM 0
+        expect: ERR BADZONE
+      - send: ARM 5
+        expect: ERR BADZONE
+      - send: STATUS -1
+        expect: ERR BADZONE
+      - send: TRIGGER one
+        expect: ERR BADZONE
+      - send: DISARM
+        expect: ERR BADZONE
+
+  - id: 303
+    name: Extra arguments are refused
+    steps:
+      - send: ARM 1 2
+        expect: ERR BADCMD
+      - send: PING now
+        expect: ERR BADCMD
+
+  - id: 304
+    name: A line over 64 characters is refused, and the device recovers
+    steps:
+      - send: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        expect: ERR TOOLONG
+      - send: PING
+        expect: PONG
+
+  - id: 305
+    name: Binary garbage is refused, and the device recovers
+    steps:
+      - send_raw: "\x00\xff\x1b[2J\x07\n"
+        expect: ERR BADCMD
+      - send: PING
+        expect: PONG
+
+  - id: 306
+    name: CRLF line endings are accepted
+    steps:
+      - send_raw: "PING\r\n"
+        expect: PONG
+
+  - id: 307
+    name: Three commands in one write get three answers, in order
+    steps:
+      - send_raw: "PING\nSTATUS 1\nVERSION\n"
+        expect: PONG
+      - expect: ZONE 1 DISARMED
+      - expect: ZONECTL \d+\.\d+
+
+  - id: 310
+    name: Arming a zone that is in alarm is refused
+    steps:
+      - send: ARM 3
+        expect: OK
+      - send: TRIGGER 3
+        expect: OK
+      - send: ARM 3
+        expect: ERR BADSTATE
+      - send: STATUS 3
+        expect: ZONE 3 ALARM
+
+  - id: 311
+    name: A trigger on a disarmed zone changes nothing
+    steps:
+      - send: TRIGGER 4
+        expect: OK
+      - send: STATUS 4
+        expect: ZONE 4 DISARMED

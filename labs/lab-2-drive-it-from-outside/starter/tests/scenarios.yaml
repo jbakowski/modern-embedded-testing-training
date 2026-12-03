@@ -1,0 +1,25 @@
+# scenarios.yaml - the protocol works as specified (Lab 2).
+# Two examples to start from. Add your own below them.
+settings:
+  host: 127.0.0.1
+  port: 5000
+  timeout: 2.0        # seconds to wait for any single reply
+
+scenarios:
+  - id: 10
+    name: The device answers
+    steps:
+      - send: PING
+        expect: PONG
+      - send: VERSION
+        expect: ZONECTL \d+\.\d+
+
+  - id: 40
+    name: A trigger on an armed zone raises an alarm
+    steps:
+      - send: ARM 1
+        expect: OK
+      - send: TRIGGER 1
+        expect: OK
+      - send: STATUS 1
+        expect: ZONE 1 ALARM

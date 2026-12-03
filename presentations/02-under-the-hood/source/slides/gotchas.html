@@ -1,0 +1,14 @@
+<section id="gotchas" class="dark">
+<p class="eyebrow">06 · LESSONS</p>
+<h2>Six gotchas we actually hit</h2>
+<div class="g3" style="gap:28px">
+<div class="card warn rise" style="--i:0; padding:32px"><p class="num">01</p><h3>Reserved-range filtering</h3><p>A bridge ate the EAPOL frames. It looked exactly like a broken supplicant.</p></div>
+<div class="card warn rise" style="--i:1; padding:32px"><p class="num">02</p><h3>Two CAs, one name</h3><p>unknown_ca while every certificate looked right by name. Found with TLS tracing.</p></div>
+<div class="card warn rise" style="--i:2; padding:32px"><p class="num">03</p><h3>TX checksum offload</h3><p>Ping worked, TCP didn’t: lwIP dropped unfilled checksums. Turn offload off on both veth ends.</p></div>
+<div class="card warn rise" style="--i:3; padding:32px"><p class="num">04</p><h3>Feature switch in the DB</h3><p>DLM_USEDOT1X sits under OPTS. A member sent to the wrong place is accepted and silently ignored.</p></div>
+<div class="card warn rise" style="--i:4; padding:32px"><p class="num">05</p><h3>One session per user</h3><p>The next scenario failed on login, not on what it tested. Hence the 25 s settle.</p></div>
+<div class="card warn rise" style="--i:5; padding:32px"><p class="num">06</p><h3>The ASan build</h3><p>SANITIZER defaults to true, and that binary trips a host memory watchdog.</p></div>
+</div>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>The six that cost real time. The bridge, the duplicate CA names and the checksum offload we’ve already seen. Number four is subtle: the 802.1X switch lives in the panel’s database, nested under the data-link object’s OPTS field, and updateObject merges only what it’s sent, so writing the member at the wrong level returns OK and changes nothing. A complete, valid credential set authenticates nothing until that switch is written. Number five: the panel allows one FBP session per user and doesn’t release it immediately. Number six: build the device under test without the address sanitizer. One more for your toolbox: supplicant tracing is compiled out in every build mode; the README says which three switches turn it on.</aside>
+</section>

@@ -1,0 +1,13 @@
+# Build the Linux target in a toolchain image, run it in a slim one.
+FROM gcc:14 AS build
+WORKDIR /src
+COPY Makefile ./
+COPY include include
+COPY app app
+COPY port port
+ARG BUGS=
+RUN make BUGS="$BUGS"
+
+FROM debian:bookworm-slim
+COPY --from=build /src/build/zonectl /usr/local/bin/zonectl
+CMD ["zonectl"]

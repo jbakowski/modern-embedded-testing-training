@@ -1,0 +1,16 @@
+<section id="target">
+<p class="eyebrow">01 · THE DEVICE UNDER TEST</p>
+<h2>MODE=linux: the real firmware on a host</h2>
+<div class="row" style="gap:56px; align-items:flex-start">
+<div style="flex:1; display:flex; flex-direction:column; gap:16px">
+<div class="box ink rise" style="--i:0"><h3>AppLayer · unchanged</h3><p>eap_manager with its PENDING and ACTIVE credential sets, the FBP features, the web server</p></div>
+<div class="box ink rise" style="--i:1; background:#16242F"><h3>Platform/Common · shared with the panel</h3><p>lwIP and its glue, the CycloneEAP supplicant, CycloneSSL’s API over mbedTLS</p></div>
+<div class="box teal rise" style="--i:2"><h3>Platform/Linux · the host layer</h3><p>The project’s RTOS API on pthreads, an AF_PACKET raw-socket network driver, heap macros</p></div>
+</div>
+<div class="code rise" style="--i:3; width:700px">
+<p><span class="c"># in the toolchain container</span><br>make MODE=db -j$(nproc)<br>make MODE=linux SANITIZER=false -j2<br><br><span class="c"># output</span><br>Release/Linux/obj/linux/<br>&#160;&#160;ATSx700_TR1_4.7.elf<br><br><span class="c"># run it with a hardware id</span><br>./ATSx700_TR1_4.7.elf <span class="s">ATS4700</span></p>
+</div>
+</div>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>The Linux target is the firmware’s own build mode, MODE=linux, which defines EMULATOR. Everything in AppLayer and Platform/Common is the same source as on the panel. Only Platform/Linux differs: the project’s RTOS API implemented on pthreads, a network driver built on an AF_PACKET raw socket, and heap macros. Build the database mode first, then the Linux mode with the sanitizer off; we’ll see why later. The result is an ELF you run with a hardware id.</aside>
+</section>

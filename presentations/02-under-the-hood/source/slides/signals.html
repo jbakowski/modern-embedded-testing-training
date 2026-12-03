@@ -1,0 +1,16 @@
+<section id="signals" class="dark">
+<p class="eyebrow">05 · RUNNING IT</p>
+<h2 style="margin-bottom:32px">What green looks like, and what red tells you</h2>
+<table class="rise" style="--i:0; font-size:26px">
+<tr style="background:#16242F"><th style="width:18%">Where</th><th style="width:82%">The line to look for</th></tr>
+<tr><td>hostapd</td><td>CTRL-EVENT-EAP-SUCCESS2, then authorizing port for the panel’s MAC</td></tr>
+<tr><td>radius</td><td>Sent Access-Accept</td></tr>
+<tr><td>dhcp</td><td>DHCPACK 192.168.156.50</td></tr>
+<tr><td>panel</td><td>stage: AUTHENTICATED · last failure: NONE</td></tr>
+<tr><td>on the wire</td><td>docker compose exec hostapd tcpdump -i sim0host -n -e ether proto 0x888e</td></tr>
+</table>
+<p class="lbl rise" style="--i:1; margin-top:36px; margin-bottom:16px">A FAILURE, IN THE RUNNER’S OUTPUT FORMAT · ILLUSTRATIVE</p>
+<div class="code rise" style="--i:1"><p>&#160;&#160;110&#160;&#160;A server name the certificate does not carry is refused: <span class="s">FAIL</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;stage&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;expected <span class="k">RETRY_WAIT</span><br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;got&#160;&#160;&#160;&#160;&#160;&#160;<span class="s">AUTHENTICATING</span></p></div>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>When a run is green, each component says so in its own log, and the table lists the exact lines. tcpdump on the authenticator side with the EAPOL ethertype shows the exchange itself. When something fails, the runner prints the scenario, the command line to reproduce it, and expected versus got for each field that didn’t match. The example output is illustrative, but the format is the real one. The first thing to reach for after that is -vv, which streams the client’s output with the raw FBP frames.</aside>
+</section>

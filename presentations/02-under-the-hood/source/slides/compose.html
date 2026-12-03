@@ -1,0 +1,17 @@
+<section id="compose" class="dark">
+<p class="eyebrow">02 · THE ENVIRONMENT</p>
+<h2>docker-compose.yml: the four lines that matter</h2>
+<div class="row" style="gap:56px; align-items:flex-start">
+<div class="code rise" style="--i:0; width:860px">
+<p>net:<br>&#160;&#160;cap_add: [NET_ADMIN, NET_RAW]<br>&#160;&#160;<span class="k">healthcheck</span>:<br>&#160;&#160;&#160;&#160;test: [<span class="s">"CMD"</span>, <span class="s">"test"</span>, <span class="s">"-e"</span>, <span class="s">"/run/eap-net-ready"</span>]<br><br>panel:<br>&#160;&#160;image: cpp/builder_base:2.0.0<br>&#160;&#160;<span class="k">network_mode</span>: <span class="s">"service:net"</span><br>&#160;&#160;depends_on: {net: {<span class="k">condition: service_healthy</span>}}<br>&#160;&#160;<span class="k">user</span>: <span class="s">"0:0"</span><br><br>driver:<br>&#160;&#160;<span class="k">network_mode</span>: <span class="s">"service:net"</span><br>&#160;&#160;<span class="k">profiles</span>: [<span class="s">"tools"</span>]</p>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:28px">
+<div class="rise" style="--i:1"><h3><span class="hl">network_mode: service:net</span></h3><p>Every service joins one namespace and one L2 segment, yet each container can still be stopped on its own.</p></div>
+<div class="rise" style="--i:2"><h3><span class="hl">service_healthy</span></h3><p>net touches a file once the veth pair is up. Nothing starts before that: a health gate, not a sleep.</p></div>
+<div class="rise" style="--i:3"><h3><span class="hl">user: "0:0"</span></h3><p>The firmware opens a raw socket and writes its database into the build tree. Both need root.</p></div>
+<div class="rise" style="--i:4"><h3><span class="hl">profiles: [tools]</span></h3><p>The test driver never starts with the environment. You run it: docker compose run --rm driver …</p></div>
+</div>
+</div>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>An excerpt of the real compose file. Four things carry the design. network_mode service:net is how every container shares one namespace. The healthcheck on net plus condition service_healthy means nothing starts until the veth pair exists. The panel runs as root because of the raw socket and because the firmware writes its database into the build directory. And the driver is in the tools profile, so it only runs when you ask it to.</aside>
+</section>

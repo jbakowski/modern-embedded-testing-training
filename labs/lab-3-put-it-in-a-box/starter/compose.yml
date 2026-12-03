@@ -1,0 +1,29 @@
+# compose.yml - the zonectl test environment (Lab 3). Fill in the TODOs.
+#
+# Every service joins ONE network namespace, owned by `net`, so they all
+# reach each other on 127.0.0.1 and any one of them can be stopped alone.
+
+name: zonectl
+
+services:
+  net:                         # owns the namespace; does nothing else
+    build: { context: ., dockerfile: docker/Dockerfile.tools }
+    image: zonectl-tools
+    command: ["sleep", "infinity"]
+    init: true
+
+  firmware:
+    build: { context: ., dockerfile: docker/Dockerfile.firmware }
+    image: zonectl-firmware
+    network_mode: "service:net"
+    # TODO: STATION_HOST and STATION_PORT
+    # TODO: a healthcheck that sends PING and expects PONG
+
+  station:
+    image: zonectl-tools
+    # TODO: join net's namespace, run /tools/station.py, mount ./tools read-only
+
+  tests:
+    image: zonectl-tools
+    profiles: ["tools"]          # never started by `up`
+    # TODO: join net's namespace, mount ./tests, start only once firmware is HEALTHY

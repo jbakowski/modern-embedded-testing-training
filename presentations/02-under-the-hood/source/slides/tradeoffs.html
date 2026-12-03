@@ -1,0 +1,22 @@
+<section id="tradeoffs">
+<p class="eyebrow">03 · DRIVING THE PANEL</p>
+<h2>Scripting the real client: gains and costs</h2>
+<div class="g2">
+<div class="card rise" style="--i:0; background:#DCEDE8; border-top:6px solid #156B5F"><p class="num">WHAT IT BUYS</p>
+<ul style="font-size:28px; line-height:1.5; color:#46525E; margin:0; padding-left:32px">
+<li>The same path a person uses, end to end</li>
+<li>No second implementation of the protocol</li>
+<li>Bugs in the client surface too</li>
+<li><span class="hl">-vv</span> streams the raw FBP frames for free</li>
+</ul></div>
+<div class="card rise" style="--i:1; background:#0E1822; border-top:6px solid #E3A23B"><p class="num" style="color:#E3A23B">WHAT IT COSTS</p>
+<ul style="font-size:28px; line-height:1.5; color:#B4C2CC; margin:0; padding-left:32px">
+<li>Coupled to menu keys and log wording</li>
+<li>One FBP session per user: a 25 s settle between scenarios</li>
+<li>Upload completion isn’t reported, so a fixed settle stands in</li>
+</ul></div>
+</div>
+<p class="rise" style="--i:2; margin-top:48px; font-size:28px; width:1500px">A deliberate trade: maximum realism now, at the price of brittleness we’ll pay down later.</p>
+<div class="foot"><p>UNDER THE HOOD · 802.1X</p><p class="pg"></p></div>
+<aside>Be honest about this design. Driving the shipping client means the test exercises exactly what a technician would, and we didn’t have to write a second FBP implementation. But the runner depends on menu keys and on the exact wording of log lines. The panel allows one FBP session per user and doesn’t release it immediately, so run-tests.sh waits 25 seconds between scenarios. And the client drops the file-transfer close response, so the runner falls back to a fixed settle after uploads. If that’s ever fixed, the runner gets faster and stricter automatically.</aside>
+</section>

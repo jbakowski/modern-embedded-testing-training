@@ -1,0 +1,12 @@
+<section id="traps" class="dark">
+<p class="eyebrow">05 · CASE STUDY</p>
+<h2>Four traps that cost a day each</h2>
+<div class="g2" style="gap:28px">
+<div class="card warn rise" style="--i:0; padding:32px"><p class="num">TRAP 1</p><h3>EAPOL doesn’t cross a Linux bridge</h3><p>Frames go to <span class="hl">01:80:C2:00:00:03</span>, which bridges filter. Lifting that needs group_fwd_mask under /sys, read-only in a container. We use one veth pair and no bridge.</p></div>
+<div class="card warn rise" style="--i:1; padding:32px"><p class="num">TRAP 2</p><h3>TX checksum offload</h3><p>Ping works, TCP doesn’t: lwIP drops the segments whose checksums the veth left unfilled. <span class="hl">ethtool -K &lt;if&gt; tx off</span> on both ends.</p></div>
+<div class="card warn rise" style="--i:2; padding:32px"><p class="num">TRAP 3</p><h3>Two CAs, one name</h3><p>Two generators both issued <span class="hl">CN = Test Root CA</span>, with different keys. Result: unknown_ca while every name looked right.</p></div>
+<div class="card warn rise" style="--i:3; padding:32px"><p class="num">TRAP 4</p><h3>The feature switch lives in the DB</h3><p>A complete, valid credential set authenticates nothing until <span class="hl">DLM_USEDOT1X</span> is written, nested under OPTS.</p></div>
+</div>
+<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<aside>These are the ones I actually hit. Trap one is the classic: Docker networks are Linux bridges, and bridges drop the 802.1X group address by default, so the frames silently vanish and it looks exactly like a broken supplicant. Trap two: without turning off TX checksum offload you can ping the panel but TCP fails. Trap three took TLS tracing to find. Trap four: the switch is in the panel’s database, and writing it in the wrong place returns OK and changes nothing. Part two covers each in detail.</aside>
+</section>

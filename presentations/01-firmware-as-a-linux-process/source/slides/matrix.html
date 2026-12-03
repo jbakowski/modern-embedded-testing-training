@@ -1,0 +1,17 @@
+<section id="matrix">
+<p class="eyebrow">05 · CASE STUDY</p>
+<h2>The negative matrix is where the value is</h2>
+<table class="rise" style="--i:0; font-size:28px">
+<tr style="background:#E7E3D9"><th style="width:34%">Scenario</th><th style="width:33%">Expected</th><th style="width:33%">What it proves</th></tr>
+<tr><td>Valid chain, feature switch on</td><td>AUTHENTICATED</td><td>The baseline works</td></tr>
+<tr><td>Wrong RADIUS server name</td><td>RETRY_WAIT, name mismatch</td><td>The panel validates the server</td></tr>
+<tr><td>RADIUS stopped, fresh exchange</td><td>Stalls, never authenticated</td><td>No access without the server</td></tr>
+<tr><td>RADIUS restarted</td><td>AUTHENTICATED again</td><td>It recovers on its own</td></tr>
+<tr><td>Expired certificate uploaded</td><td>Refused at apply</td><td>Validity is checked before use</td></tr>
+<tr><td>Key doesn’t match the certificate</td><td>Refused at apply</td><td>Credentials are checked as a set</td></tr>
+<tr><td>Certificates that don’t chain</td><td>Refused at apply</td><td>The chain is verified on the panel</td></tr>
+<tr><td>Certificate expiring soon</td><td>Promoted, with a warning</td><td>Warnings don’t block</td></tr>
+</table>
+<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<aside>Rows from our two suites. The top four need the live environment: the happy path, the wrong server name, an outage and recovery. The bottom four come from the credential-lifecycle suite, which needs only a panel: the panel refuses broken credentials when they’re applied, long before any authentication. The wrong server name is the important one: plenty of embedded supplicants accept any server, which defeats the point of EAP-TLS. The happy path is one row; everything else is where firmware actually breaks.</aside>
+</section>
