@@ -74,22 +74,18 @@ Rows from our two suites. The top four need the live environment: the happy path
 
 A real scenario, trimmed slightly. It stages a RADIUS server name the server’s certificate doesn’t carry, applies only that resource, switches 802.1X on and forces a reauthentication. The panel accepts the name, because nothing on the panel can know it’s wrong; the failure can only appear during the TLS handshake, and the test expects exactly that: RETRY_WAIT with a server-name mismatch. Adding a case is a few lines of YAML. Part two shows the runner behind it.
 
-## 19. What a test looks like
-
-A real scenario, trimmed slightly. It stages a RADIUS server name the server’s certificate doesn’t carry, applies only that resource, switches 802.1X on and forces a reauthentication. The panel accepts the name, because nothing on the panel can know it’s wrong; the failure can only appear during the TLS handshake, and the test expects exactly that: RETRY_WAIT with a server-name mismatch. Adding a case is a few lines of YAML. Part two shows the runner behind it.
-
-## 20. How it runs today, and where CI fits
+## 19. How it runs today, and where CI fits
 
 Honest status: today this all runs by hand. Build, run the unit tests, run the orchestration script, read the exit code and the logs. The second row is a proposal, not something that exists: the cheapest win is putting run-tests.sh into CI as a gate, because it already returns a non-zero exit code. JUnit output from the runner would let CI show per-scenario results, and from there we can start treating results as data.
 
-## 21. Know what a green test means.
+## 20. Know what a green test means.
 
 This is the honesty slide. When we report “802.1X passes in CI”, we must say what that covers. The protocol logic and certificate handling, yes. The physical link, the Ethernet driver and real timing, no. Those stay with the hardware rig. Being precise about this is what keeps people trusting the pipeline.
 
-## 22. Four labs, at your own pace
+## 21. Four labs, at your own pace
 
 The labs use a deliberately small device instead of 802.1X: a four-zone alarm controller, written like MCU firmware, that reports alarms to a monitoring station. Lab one is the seam: you write the OS layer on pthreads. Lab two drives it from outside with YAML scenarios. Lab three puts it in containers sharing one namespace, gated on a real health check. Lab four is the payoff: negative tests, a station outage, and proving the suite catches three bugs planted in the firmware. The guide has a tab per lab, and a reference solution exists for afterwards.
 
-## 23. Three things to take home
+## 22. Three things to take home
 
 If you remember one thing: the ability to run firmware as a Linux process is a design decision, not a tool you install. Everything else in this talk, the ladder, the containers, the CI, follows from it. Then open it up for questions and point people at the labs.

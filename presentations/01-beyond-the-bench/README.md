@@ -3,7 +3,7 @@
 ![Cover](cover.png)
 
 Testing STM32 + FreeRTOS firmware without the hardware: philosophy, tooling,
-and a real 802.1X case study. 23 slides, 45 to 60 minutes.
+and a real 802.1X case study. 22 slides, 45 to 60 minutes.
 
 - [slides.pdf](slides.pdf)
 - [speaker-notes.md](speaker-notes.md)
@@ -17,5 +17,5 @@ and a real 802.1X case study. 23 slides, 45 to 60 minutes.
 | 5 to 7 | One codebase, two targets: the Linux build as a test vehicle, and its honest limits |
 | 8 to 10 | Method: the test ladder, six principles, abstracting over the device under test |
 | 11 to 13 | Modern tooling, layer by layer, and treating every test run as data |
-| 14 to 21 | Case study: 802.1X, the testbed, the traps, the negative matrix, how it runs today |
-| 22 to 23 | The labs, and three takeaways |
+| 14 to 20 | Case study: 802.1X, the testbed, the traps, the negative matrix, how it runs today |
+| 21 to 22 | The labs, and three takeaways |

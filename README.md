@@ -6,7 +6,7 @@ and testing it like ordinary software.
 
 | Part | What it is | Where |
 | --- | --- | --- |
-| Talk 1 | **Beyond the bench**: the why, the philosophy, the tooling, and an 802.1X case study (23 slides) | [presentations/01-beyond-the-bench](presentations/01-beyond-the-bench) |
+| Talk 1 | **Beyond the bench**: the why, the philosophy, the tooling, and an 802.1X case study (22 slides) | [presentations/01-beyond-the-bench](presentations/01-beyond-the-bench) |
 | Talk 2 | **Under the hood**: how our 802.1X tests actually work: the Linux target, the environment, the YAML runner (25 slides) | [presentations/02-under-the-hood](presentations/02-under-the-hood) |
 | Labs | Four self-paced labs on a small toy firmware, no 802.1X needed | [labs](labs) |
 
