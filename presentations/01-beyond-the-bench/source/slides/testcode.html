@@ -9,6 +9,6 @@
 <div class="rise" style="--i:2"><h3>Setup, action, expectation</h3><p>Stage a wrong name, apply it, reauthenticate, then expect a refusal.</p></div>
 <div class="rise" style="--i:3"><h3>Asserts on the panel itself</h3><p>Its own stage and failure reason, polled with a timeout.</p></div>
 </div>
-<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<div class="foot"><p>BEYOND THE BENCH</p><p class="pg"></p></div>
 <aside>A real scenario, trimmed slightly. It stages a RADIUS server name the server’s certificate doesn’t carry, applies only that resource, switches 802.1X on and forces a reauthentication. The panel accepts the name, because nothing on the panel can know it’s wrong; the failure can only appear during the TLS handshake, and the test expects exactly that: RETRY_WAIT with a server-name mismatch. Adding a case is a few lines of YAML. Part two shows the runner behind it.</aside>
 </section>

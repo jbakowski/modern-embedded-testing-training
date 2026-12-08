@@ -2,7 +2,7 @@
 
 | | Talk | Slides | Length |
 | --- | --- | --- | --- |
-| 1 | [Firmware as a Linux process](01-firmware-as-a-linux-process) | 22 | 45 to 60 min |
+| 1 | [Beyond the bench](01-beyond-the-bench) | 23 | 45 to 60 min |
 | 2 | [Under the hood](02-under-the-hood) | 25 | about 60 min |
 
 Talk 1 is general: why and how to test MCU firmware as a Linux process, with

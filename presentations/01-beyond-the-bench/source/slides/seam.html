@@ -11,6 +11,6 @@
 <p><span class="c">/* netif.h: owned by us, not by the vendor */</span><br><span class="k">typedef struct</span> {<br>&#160;&#160;&#160;&#160;<span class="k">int</span>&#160;(*send)(<span class="k">const</span> uint8_t *f, size_t len);<br>&#160;&#160;&#160;&#160;<span class="k">int</span>&#160;(*recv)(uint8_t *buf, size_t cap, uint32_t ms);<br>&#160;&#160;&#160;&#160;<span class="k">void</span> (*get_mac)(uint8_t mac[6]);<br>} netif_ops_t;<br><br><span class="c">/* netif_stm32.c → ETH MAC + DMA via HAL */</span><br><span class="c">/* netif_linux.c → AF_PACKET raw socket */</span><br><br><span class="k">extern const</span> netif_ops_t netif;<br><span class="c">/* one definition per target, linked in */</span></p>
 </div>
 </div>
-<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<div class="foot"><p>BEYOND THE BENCH</p><p class="pg"></p></div>
 <aside>This is the part that decides whether any of this works. If application code calls the vendor HAL directly, there’s nothing to swap. The fix is boring: small interfaces we own, one implementation per target, chosen by the build system. Keep the target-specific layer as thin as you can, because everything above it becomes testable on a laptop. The code is a simplified illustration of the pattern; in our tree the Linux side is Platform/Linux/lwip2/netif/ethernetif.c, an AF_PACKET raw socket that sends and receives raw Ethernet frames, which is exactly what 802.1X needs.</aside>
 </section>

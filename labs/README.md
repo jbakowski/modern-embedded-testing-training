@@ -1,4 +1,4 @@
-# Labs: firmware as a Linux process
+# Labs: beyond the bench
 
 Four self-paced labs take a small toy firmware from "runs only on a board" to
 "tested in containers, with an exit code CI can use". They teach the

@@ -24,6 +24,6 @@
 <p class="lbl" style="position:absolute; left:852px; top:148px; width:220px">compose up</p>
 <p class="lbl" style="position:absolute; left:1464px; top:148px; width:190px">stop / start</p>
 </div>
-<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<div class="foot"><p>BEYOND THE BENCH</p><p class="pg"></p></div>
 <aside>Three roles, and since part two goes deep, just the shape here. Our firmware’s Linux build is the supplicant. hostapd with the wired driver plays the switch port. FreeRADIUS is the authentication server. They all share one network namespace, and the panel’s end of a veth pair is the cable. Tests are YAML scenarios executed by a small runner that drives the shipping console client over FBP; run-tests.sh brings the containers up and stops and starts RADIUS for the outage test. Evidence today is the container logs, tcpdump on the authenticator side, and the client’s verbose FBP output.</aside>
 </section>

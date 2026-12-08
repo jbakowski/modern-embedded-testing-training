@@ -15,6 +15,6 @@
 <div class="box" style="background:#DCEDE8"><h3>Simulated or Linux-backed drivers</h3><p>Sockets, network namespaces, files, fakes</p></div>
 </div>
 </div>
-<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<div class="foot"><p>BEYOND THE BENCH</p><p class="pg"></p></div>
 <aside>The trick is not an emulator. We compile the same application code twice. On the STM32 it links the Cortex-M port of FreeRTOS and the ST HAL. On Linux it links the project’s own RTOS layer implemented on pthreads, so tasks become threads in one process, and drivers backed by Linux: a raw socket instead of the Ethernet MAC, files instead of flash. Everything above the seam is byte-for-byte the same source.</aside>
 </section>

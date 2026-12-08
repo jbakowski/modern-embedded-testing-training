@@ -7,6 +7,6 @@
 <div class="card warn rise" style="--i:2; padding:32px"><p class="num">TRAP 3</p><h3>Two CAs, one name</h3><p>Two generators both issued <span class="hl">CN = Test Root CA</span>, with different keys. Result: unknown_ca while every name looked right.</p></div>
 <div class="card warn rise" style="--i:3; padding:32px"><p class="num">TRAP 4</p><h3>The feature switch lives in the DB</h3><p>A complete, valid credential set authenticates nothing until <span class="hl">DLM_USEDOT1X</span> is written, nested under OPTS.</p></div>
 </div>
-<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<div class="foot"><p>BEYOND THE BENCH</p><p class="pg"></p></div>
 <aside>These are the ones I actually hit. Trap one is the classic: Docker networks are Linux bridges, and bridges drop the 802.1X group address by default, so the frames silently vanish and it looks exactly like a broken supplicant. Trap two: without turning off TX checksum offload you can ping the panel but TCP fails. Trap three took TLS tracing to find. Trap four: the switch is in the panel’s database, and writing it in the wrong place returns OK and changes nothing. Part two covers each in detail.</aside>
 </section>

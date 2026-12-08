@@ -14,6 +14,6 @@
 <p class="lbl" style="position:absolute; left:1052px; top:132px; width:172px; text-align:center">UDP</p>
 </div>
 <p class="lede rise" style="--i:1; margin-top:80px; color:#F3F1EB; width:1500px">The port stays closed until the server says yes. With EAP-TLS, both sides prove who they are with X.509 certificates, which makes certificate handling the riskiest code in the device.</p>
-<div class="foot"><p>FIRMWARE AS A LINUX PROCESS</p><p class="pg"></p></div>
+<div class="foot"><p>BEYOND THE BENCH</p><p class="pg"></p></div>
 <aside>A quick refresher for anyone who hasn’t touched 802.1X. Three roles: the supplicant is our device, the authenticator is the switch port, the authentication server is RADIUS. The device talks EAP over Ethernet, called EAPOL, to the switch; the switch relays it to RADIUS over UDP. With EAP-TLS the device presents a client certificate and must validate the server’s. Lots of state, lots of timers, lots of ways to fail: perfect for automated testing.</aside>
 </section>
