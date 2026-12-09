@@ -29,7 +29,9 @@ implementation; the FreeRTOS one in `port/freertos/` is there to compare against
 1. Read `include/osal.h` and `port/freertos/osal_freertos.c`. Every function is
    a thin wrapper; yours will be too, except the queue.
 2. Run `make test`. It stops at the first unimplemented function and names it.
-   Implement in this order: time, mutexes, tasks, queues.
+   The checks start with the queue, so the first one named is
+   `osal_queue_create`. The queue needs a mutex and timed waits, so a good
+   order is still: time, mutexes, tasks, queues.
 3. **Tasks.** `pthread_create` wants a `void *(*)(void *)`, but an osal task
    function returns `void`: wrap it in a small trampoline. Detach the thread,
    since nothing ever joins a task. Thread names are limited to 15 characters.
@@ -52,6 +54,12 @@ python3 tools/station.py               # terminal 3: watch QUEUE drop back to 0
 
 - [ ] `make test` prints `8 passed, 0 failed`.
 - [ ] `make clean && make SANITIZE=thread test` also passes, with no ThreadSanitizer warnings.
+  On recent kernels (Ubuntu 24.04, current WSL2) a TSan binary started normally can die with
+  `FATAL: ThreadSanitizer: unexpected memory mapping`: the kernel randomises addresses more than
+  this TSan expects. That is not a bug in your code. `make test` already runs the checks with
+  address randomisation off (`setarch -R`); to run `zonectl` itself under TSan, do the same
+  (`setarch $(uname -m) -R ./build/zonectl`) or lower it until reboot with
+  `sudo sysctl vm.mmap_rnd_bits=28`.
 - [ ] By hand: an alarm with no station running shows `QUEUE 1`; once you start the station it returns to `QUEUE 0`.
 
 ## Think about

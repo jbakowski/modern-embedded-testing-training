@@ -26,8 +26,14 @@ build/zonectl: $(APP_SRC) $(PORT_SRC) | build
 build/test_osal: tests/test_osal.c port/$(PLATFORM)/osal_$(PLATFORM).c | build
 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(LDLIBS)
 
+# TSan cannot cope with the high ASLR entropy of recent kernels
+# ("unexpected memory mapping"), so run the checks with ASLR off.
+ifeq ($(SANITIZE),thread)
+RUN := setarch $(shell uname -m) -R
+endif
+
 test: build/test_osal
-	./build/test_osal
+	$(RUN) ./build/test_osal
 
 build:
 	mkdir -p build

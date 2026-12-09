@@ -1,5 +1,5 @@
 # Build the Linux target in a toolchain image, run it in a slim one.
-FROM gcc:14 AS build
+FROM gcc:14-bookworm AS build
 WORKDIR /src
 COPY Makefile ./
 COPY include include
