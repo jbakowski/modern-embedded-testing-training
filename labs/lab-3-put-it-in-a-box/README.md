@@ -35,7 +35,7 @@ holder. Create both files under `docker/`:
 
 ```dockerfile
 # docker/Dockerfile.firmware
-FROM gcc:14 AS build
+FROM gcc:14-bookworm AS build
 WORKDIR /src
 COPY Makefile ./
 COPY include include
@@ -48,6 +48,10 @@ FROM debian:bookworm-slim
 COPY --from=build /src/build/zonectl /usr/local/bin/zonectl
 CMD ["zonectl"]
 ```
+
+Pin the build image to the same Debian release as the runtime image
+(`gcc:14-bookworm`, not `gcc:14`): a binary built against a newer glibc will not
+start on an older one (`GLIBC_2.38 not found`).
 
 ```dockerfile
 # docker/Dockerfile.tools
